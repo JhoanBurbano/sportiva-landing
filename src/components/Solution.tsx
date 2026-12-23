@@ -1,114 +1,72 @@
-'use client'
+import Reveal from './Reveal'
+import Phone from './mockups/Phone'
+import { ExploreScreen, MatchScreen } from './mockups/Screens'
 
-import { motion } from 'framer-motion'
-import Image from 'next/image'
+const points = [
+  {
+    title: 'Encuentra partidos en minutos',
+    text: 'Ve los partidos abiertos cerca de ti, filtrados por deporte, horario y nivel. Únete con un toque.',
+  },
+  {
+    title: 'Construye tu comunidad deportiva',
+    text: 'Crea equipos, sigue a otros jugadores y arma tu red para no quedarte nunca sin rivales.',
+  },
+  {
+    title: 'Registra tu progreso',
+    text: 'Guarda resultados y estadísticas de cada partido y mira cómo evolucionas.',
+  },
+]
 
 export default function Solution() {
   return (
-    <section id="solution" className="section bg-dark">
+    <section id="solution" data-seccion="solucion" className="section relative overflow-hidden bg-dark">
       <div className="container">
-        <motion.div 
-          className="max-w-4xl mx-auto text-center mb-16"
-          initial={{ opacity: 0, y: 30 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true }}
-          transition={{ duration: 0.8 }}
-        >
-          <h2 className="text-4xl md:text-5xl font-bold mb-6">
-            <span className="text-green-lime glow-green">Sportiva:</span> La solución deportiva inteligente
+        <Reveal className="mx-auto mb-16 max-w-3xl text-center">
+          <span className="eyebrow">La solución</span>
+          <h2 className="mb-6 text-4xl md:text-5xl">
+            <span className="text-green-lime text-glow-green">Sportiva</span>: todo tu deporte en una app
           </h2>
-          
-          <p className="text-lg md:text-xl text-gray-300">
-            Una app diseñada específicamente para conectar deportistas, facilitar la organización 
-            de partidos y construir una comunidad activa alrededor del deporte amateur.
+          <p className="text-lg text-gray-300 md:text-xl">
+            Una app pensada para conectar deportistas, simplificar la organización de partidos y
+            construir comunidad alrededor del deporte amateur.
           </p>
-        </motion.div>
+        </Reveal>
 
-        <div className="grid grid-cols-1 lg:grid-cols-2 gap-16 items-center">
-          <motion.div
-            initial={{ opacity: 0, x: -30 }}
-            whileInView={{ opacity: 1, x: 0 }}
-            viewport={{ once: true }}
-            transition={{ duration: 0.8 }}
-            className="relative h-[500px] lg:h-[600px] flex items-center justify-center order-2 lg:order-1"
-          >
-            <div className="relative w-full max-w-[500px] h-full">
-              <div className="absolute inset-0 bg-gradient-to-r from-blue-electric/20 to-green-lime/20 rounded-xl blur-xl"></div>
-              <div className="relative h-full w-full overflow-hidden rounded-xl border border-white/10 shadow-xl">
-                <div className="h-full w-full bg-dark-alt flex items-center justify-center p-4">
-                  <Image 
-                    src="/app-screens.png" 
-                    alt="Sportiva App Screens" 
-                    width={400}
-                    height={600}
-                    className="object-contain"
-                  />
-                </div>
+        <div className="grid grid-cols-1 items-center gap-16 lg:grid-cols-2">
+          <Reveal className="relative order-2 flex justify-center lg:order-1" y={24}>
+            <div className="relative flex items-end">
+              <div className="hidden translate-x-10 translate-y-6 scale-90 opacity-70 sm:block">
+                <Phone label="Prototipo de Sportiva: lista de partidos cercanos">
+                  <ExploreScreen />
+                </Phone>
+              </div>
+              <div className="relative z-10 sm:-translate-x-10">
+                <Phone tilt="right" label="Prototipo de Sportiva: detalle de un partido de fútbol 5 con 8 de 10 jugadores confirmados">
+                  <MatchScreen />
+                </Phone>
               </div>
             </div>
-          </motion.div>
-          
-          <motion.div
-            initial={{ opacity: 0, x: 30 }}
-            whileInView={{ opacity: 1, x: 0 }}
-            viewport={{ once: true }}
-            transition={{ duration: 0.8 }}
-            className="order-1 lg:order-2"
-          >
-            <ul className="space-y-8">
-              <motion.li 
-                className="flex gap-4"
-                whileHover={{ x: 10 }}
-              >
-                <div className="flex-shrink-0 mt-1">
-                  <div className="bg-blue-electric/20 rounded-full w-10 h-10 flex items-center justify-center">
-                    <svg xmlns="http://www.w3.org/2000/svg" className="h-5 w-5 text-blue-electric" viewBox="0 0 20 20" fill="currentColor">
+          </Reveal>
+
+          <ul className="order-1 space-y-6 lg:order-2">
+            {points.map((p, i) => (
+              <li key={p.title}>
+                <Reveal delay={i * 0.08} className="group flex gap-4 rounded-2xl p-3 transition-colors hover:bg-white/[0.03]">
+                  <span className="mt-1 flex h-10 w-10 flex-shrink-0 items-center justify-center rounded-full bg-blue-electric/15 text-blue-electric transition-transform duration-300 group-hover:scale-110">
+                    <svg className="h-5 w-5" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true">
                       <path fillRule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.707-9.293a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z" clipRule="evenodd" />
                     </svg>
+                  </span>
+                  <div>
+                    <h3 className="mb-1 text-xl text-white">{p.title}</h3>
+                    <p className="text-gray-300">{p.text}</p>
                   </div>
-                </div>
-                <div>
-                  <h3 className="text-xl font-bold mb-2 text-white">Encuentra partidos instantáneamente</h3>
-                  <p className="text-gray-400">Accede a una red de jugadores y canchas disponibles en tu área. Organiza o únete a partidos con solo unos toques.</p>
-                </div>
-              </motion.li>
-              
-              <motion.li 
-                className="flex gap-4"
-                whileHover={{ x: 10 }}
-              >
-                <div className="flex-shrink-0 mt-1">
-                  <div className="bg-blue-electric/20 rounded-full w-10 h-10 flex items-center justify-center">
-                    <svg xmlns="http://www.w3.org/2000/svg" className="h-5 w-5 text-blue-electric" viewBox="0 0 20 20" fill="currentColor">
-                      <path fillRule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.707-9.293a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z" clipRule="evenodd" />
-                    </svg>
-                  </div>
-                </div>
-                <div>
-                  <h3 className="text-xl font-bold mb-2 text-white">Construye tu comunidad deportiva</h3>
-                  <p className="text-gray-400">Crea equipos, sigue a otros jugadores y desarrolla tu red de contactos deportivos para nunca quedarte sin rivales.</p>
-                </div>
-              </motion.li>
-              
-              <motion.li 
-                className="flex gap-4"
-                whileHover={{ x: 10 }}
-              >
-                <div className="flex-shrink-0 mt-1">
-                  <div className="bg-blue-electric/20 rounded-full w-10 h-10 flex items-center justify-center">
-                    <svg xmlns="http://www.w3.org/2000/svg" className="h-5 w-5 text-blue-electric" viewBox="0 0 20 20" fill="currentColor">
-                      <path fillRule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.707-9.293a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z" clipRule="evenodd" />
-                    </svg>
-                  </div>
-                </div>
-                <div>
-                  <h3 className="text-xl font-bold mb-2 text-white">Registra tu progreso</h3>
-                  <p className="text-gray-400">Mantén un historial completo de tus partidos, estadísticas personales y evolución como deportista con datos visuales y métricas.</p>
-                </div>
-              </motion.li>
-            </ul>
-          </motion.div>
+                </Reveal>
+              </li>
+            ))}
+          </ul>
         </div>
+        <p className="mt-10 text-center text-sm text-gray-500">Pantallas de prototipo. Los datos que se ven son de ejemplo.</p>
       </div>
     </section>
   )

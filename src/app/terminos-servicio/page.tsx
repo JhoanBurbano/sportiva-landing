@@ -8,7 +8,7 @@ export const metadata = {
 
 export default function TermsOfService() {
   return (
-    <main className="min-h-screen bg-dark py-16 px-4 md:px-8">
+    <main id="contenido" className="min-h-screen bg-dark py-16 px-4 md:px-8">
       <div className="max-w-4xl mx-auto">
         <Link 
           href="/" 

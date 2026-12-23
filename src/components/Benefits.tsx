@@ -1,6 +1,4 @@
-'use client'
-
-import { motion } from 'framer-motion'
+import Reveal from './Reveal'
 
 export default function Benefits() {
   const benefits = [
@@ -28,8 +26,8 @@ export default function Benefits() {
           <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M9 19v-6a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h2a2 2 0 002-2zm0 0V9a2 2 0 012-2h2a2 2 0 012 2v10m-6 0a2 2 0 002 2h2a2 2 0 002-2m0 0V5a2 2 0 012-2h2a2 2 0 012 2v14a2 2 0 01-2 2h-2a2 2 0 01-2-2z" />
         </svg>
       ),
-      title: 'Puntuaciones y rankings',
-      description: 'Sistema de clasificación que te permite competir y ver tu progreso entre otros jugadores.'
+      title: 'Niveles y rankings',
+      description: 'Juega con gente de tu nivel y sube en la clasificación de tu zona a medida que compites.'
     },
     {
       icon: (
@@ -42,64 +40,36 @@ export default function Benefits() {
     }
   ];
 
-  const containerVariants = {
-    hidden: { opacity: 0 },
-    visible: {
-      opacity: 1,
-      transition: {
-        staggerChildren: 0.2
-      }
-    }
-  };
-
-  const itemVariants = {
-    hidden: { opacity: 0, y: 20 },
-    visible: { opacity: 1, y: 0 }
-  };
-
   return (
-    <section id="benefits" className="section bg-dark-alt">
+    <section id="benefits" data-seccion="beneficios" className="section bg-dark-alt">
       <div className="container">
-        <motion.div 
-          className="text-center mb-16"
-          initial={{ opacity: 0, y: 30 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true }}
-          transition={{ duration: 0.8 }}
-        >
+        <Reveal className="mb-16 text-center">
+          <span className="eyebrow">Beneficios</span>
           <h2 className="text-4xl md:text-5xl font-bold mb-6">
-            Beneficios <span className="text-blue-electric glow">clave</span>
+            Beneficios <span className="text-blue-electric text-glow">clave</span>
           </h2>
           
           <p className="text-lg md:text-xl text-gray-300 max-w-3xl mx-auto">
             Sportiva transforma tu experiencia deportiva con herramientas inteligentes diseñadas 
             para jugadores y equipos que quieren aprovechar al máximo su tiempo en la cancha.
           </p>
-        </motion.div>
+        </Reveal>
 
-        <motion.div 
-          className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8"
-          variants={containerVariants}
-          initial="hidden"
-          whileInView="visible"
-          viewport={{ once: true }}
-        >
+        <div className="grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-4">
           {benefits.map((benefit, index) => (
-            <motion.div 
-              key={index}
-              className="card p-8 flex flex-col items-center text-center h-full"
-              variants={itemVariants}
-              whileHover={{ y: -10, boxShadow: "0 10px 25px rgba(26, 192, 255, 0.2)" }}
-              transition={{ duration: 0.3 }}
+            <Reveal
+              key={benefit.title}
+              delay={index * 0.08}
+              className="card card-hover flex h-full flex-col items-center p-8 text-center"
             >
-              <div className="bg-blue-electric/10 p-4 rounded-full mb-6 text-blue-electric">
+              <div className="mb-6 rounded-2xl bg-blue-electric/10 p-4 text-blue-electric" aria-hidden="true">
                 {benefit.icon}
               </div>
-              <h3 className="text-xl font-bold mb-4">{benefit.title}</h3>
-              <p className="text-gray-400 flex-grow">{benefit.description}</p>
-            </motion.div>
+              <h3 className="mb-3 text-xl">{benefit.title}</h3>
+              <p className="flex-grow text-gray-300">{benefit.description}</p>
+            </Reveal>
           ))}
-        </motion.div>
+        </div>
       </div>
     </section>
   )
