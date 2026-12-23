@@ -14,10 +14,10 @@
     "@fontsource/urbanist": "^5.2.6",
     "@vercel/analytics": "^2.0.1",
     "framer-motion": "^12.20.1",
-    "next": "15.3.4",
+    "next": "^15.3.9",
     "next-seo": "^6.8.0",
-    "react": "^19.0.0",
-    "react-dom": "^19.0.0"
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1"
   },
   "devDependencies": {
     "@eslint/eslintrc": "^3",
@@ -26,7 +26,7 @@
     "@types/react": "^19",
     "@types/react-dom": "^19",
     "eslint": "^9",
-    "eslint-config-next": "15.3.4",
+    "eslint-config-next": "^15.3.9",
     "tailwindcss": "^4",
     "typescript": "^5"
   }
