@@ -2,60 +2,134 @@
 @config "../../tailwind.config.js";
 
 :root {
-  /* Brand Colors */
+  /* Colores de marca (canales RGB para usar con opacidad en Tailwind) */
   --color-blue-electric: 26 192 255; /* #1AC0FF */
   --color-green-lime: 168 255 95;   /* #A8FF5F */
   --color-white: 255 255 255;       /* #FFFFFF */
   --color-dark: 12 12 12;           /* #0C0C0C */
   --color-dark-alt: 18 18 18;       /* #121212 */
-  
-  /* Font Families */
-  --font-outfit: 'Outfit', sans-serif;
-  --font-inter: 'Inter', sans-serif;
-  --font-urbanist: 'Urbanist', sans-serif;
+
+  /* Fuentes empaquetadas con @fontsource (sin descargas de Google en el build) */
+  --font-inter: 'Inter', ui-sans-serif, system-ui, sans-serif;
+  --font-outfit: 'Outfit', 'Inter', ui-sans-serif, system-ui, sans-serif;
+
+  color-scheme: dark;
 }
 
 @layer base {
   html {
     scroll-behavior: smooth;
+    scroll-padding-top: 5rem;
   }
-  
+
   body {
     @apply bg-dark text-white font-inter;
     overflow-x: hidden;
   }
-  
+
   h1, h2, h3, h4, h5, h6 {
     @apply font-outfit font-bold;
+    text-wrap: balance;
+  }
+
+  :focus-visible {
+    outline: 2px solid rgb(var(--color-green-lime));
+    outline-offset: 3px;
+    border-radius: 6px;
+  }
+
+  ::selection {
+    background: rgb(var(--color-blue-electric) / 0.35);
   }
 }
 
 @layer components {
   .btn-primary {
-    @apply bg-blue-electric hover:bg-blue-electric/90 text-white py-3 px-8 rounded-lg font-medium transition-all duration-300 inline-block;
+    @apply inline-flex items-center justify-center rounded-xl bg-blue-electric px-7 py-3 font-semibold text-dark transition-[transform,background-color,box-shadow] duration-200;
+    box-shadow: 0 8px 30px -10px rgb(var(--color-blue-electric) / 0.7);
+  }
+  .btn-primary:hover {
+    @apply bg-[#4dcfff];
+    transform: translateY(-1px);
+    box-shadow: 0 12px 34px -10px rgb(var(--color-blue-electric) / 0.85);
+  }
+  .btn-primary:active {
+    transform: translateY(0) scale(0.98);
   }
 
   .btn-secondary {
-    @apply bg-green-lime hover:bg-green-lime/90 text-dark py-3 px-8 rounded-lg font-medium transition-all duration-300 inline-block;
+    @apply inline-flex items-center justify-center rounded-xl bg-green-lime px-7 py-3 font-semibold text-dark transition-[transform,background-color] duration-200;
+  }
+  .btn-secondary:hover {
+    @apply bg-[#bcff85];
+    transform: translateY(-1px);
+  }
+
+  .btn-outline {
+    @apply inline-flex items-center justify-center rounded-xl border border-white/25 px-7 py-3 font-semibold text-white transition-[border-color,background-color,color] duration-200;
+  }
+  .btn-outline:hover {
+    @apply border-green-lime/70 bg-green-lime/10 text-green-lime;
   }
 
   .section {
-    @apply py-16 md:py-24;
+    @apply py-20 md:py-28;
   }
 
   .container {
-    @apply px-4 mx-auto max-w-7xl;
+    @apply mx-auto max-w-7xl px-5 sm:px-6;
   }
 
   .card {
-    @apply bg-dark-alt rounded-xl p-6 border border-white/10;
+    @apply rounded-2xl border border-white/10 bg-dark-alt p-6 transition-[transform,border-color,box-shadow] duration-300;
+  }
+  .card-hover:hover {
+    @apply border-blue-electric/40;
+    transform: translateY(-4px);
+    box-shadow: 0 18px 40px -20px rgb(var(--color-blue-electric) / 0.45);
   }
 
-  .glow {
-    text-shadow: 0 0 15px rgb(var(--color-blue-electric));
+  .eyebrow {
+    @apply mb-4 inline-block text-sm font-semibold uppercase tracking-[0.18em] text-green-lime;
   }
 
-  .glow-green {
-    text-shadow: 0 0 15px rgb(var(--color-green-lime));
+  /* Halo sutil solo en la palabra destacada: no desenfoca el borde de las letras */
+  .text-glow {
+    text-shadow: 0 0 24px rgb(var(--color-blue-electric) / 0.35);
   }
+  .text-glow-green {
+    text-shadow: 0 0 24px rgb(var(--color-green-lime) / 0.3);
+  }
+
+  .bg-grid {
+    background-image:
+      linear-gradient(rgb(255 255 255 / 0.04) 1px, transparent 1px),
+      linear-gradient(90deg, rgb(255 255 255 / 0.04) 1px, transparent 1px);
+    background-size: 56px 56px;
+    mask-image: radial-gradient(ellipse at 60% 40%, black 30%, transparent 75%);
+  }
+}
+
+@keyframes float {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-10px); }
+}
+@keyframes fade-up {
+  from { opacity: 0; transform: translateY(20px); }
+  to { opacity: 1; transform: none; }
+}
+@keyframes drift {
+  0%, 100% { transform: translate(0, 0); }
+  50% { transform: translate(-30px, 20px); }
+}
+
+/* Solo opacidad y posición: no depende de JS, así el hero se pinta aunque tarde la hidratación */
+.animate-fade-up { animation: fade-up 0.7s ease-out both; }
+.animate-float { animation: float 6s ease-in-out infinite; }
+.animate-drift { animation: drift 14s ease-in-out infinite; }
+.animate-drift-slow { animation: drift 20s ease-in-out infinite reverse; }
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  .animate-fade-up, .animate-float, .animate-drift, .animate-drift-slow, .animate-pulse { animation: none; }
 }

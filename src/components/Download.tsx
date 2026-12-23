@@ -1,97 +1,82 @@
-'use client'
+import Reveal from './Reveal'
+import TrackedLink from './TrackedLink'
+import { ACCESO_MAILTO } from '@/lib/analytics'
 
-import { motion } from 'framer-motion'
-import Image from 'next/image'
+function StoreBadge({ store }: { store: 'App Store' | 'Google Play' }) {
+  return (
+    <span
+      className="flex items-center justify-center gap-2.5 rounded-xl border border-white/15 bg-white/[0.04] px-3 py-3 sm:px-5 text-left text-gray-300"
+      aria-label={`${store}: próximamente`}
+    >
+      <svg className="h-6 w-6 opacity-70" fill="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+        {store === 'App Store' ? (
+          <path d="M16.37 12.6c-.02-2.2 1.8-3.27 1.88-3.32-1.03-1.5-2.62-1.7-3.18-1.73-1.35-.14-2.64.8-3.33.8-.69 0-1.74-.78-2.87-.76a4.25 4.25 0 00-3.6 2.18c-1.54 2.66-.39 6.6 1.1 8.76.74 1.06 1.61 2.24 2.75 2.2 1.11-.04 1.52-.71 2.86-.71 1.33 0 1.71.71 2.87.69 1.19-.02 1.94-1.07 2.66-2.14.84-1.23 1.19-2.42 1.2-2.48-.02-.01-2.3-.88-2.34-3.5zM14.2 6.13c.6-.74 1.01-1.75.9-2.77-.87.04-1.94.58-2.56 1.31-.56.64-1.05 1.68-.92 2.67.97.08 1.97-.49 2.58-1.21z" />
+        ) : (
+          <path d="M3.6 2.4a1.4 1.4 0 00-.4 1v17.2c0 .4.15.75.4 1L13.3 12 3.6 2.4zm10.6 10.5l2.6 2.6-11.3 6.5 8.7-9.1zm3.7-3.7l3 1.7c.8.5.8 1.7 0 2.2l-3 1.7-2.8-2.8 2.8-2.8zM5.5 1.9l11.3 6.5-2.6 2.6L5.5 1.9z" />
+        )}
+      </svg>
+      <span>
+        <span className="block text-[11px] uppercase tracking-wider text-gray-400">Próximamente en</span>
+        <span className="block font-semibold text-white">{store}</span>
+      </span>
+    </span>
+  )
+}
 
 export default function Download() {
   return (
-    <section id="download" className="section bg-dark-alt relative overflow-hidden">
-      {/* Background decorative elements */}
-      <div className="absolute top-0 right-0 w-96 h-96 bg-blue-electric/10 rounded-full blur-3xl -z-0"></div>
-      <div className="absolute bottom-0 left-0 w-96 h-96 bg-green-lime/10 rounded-full blur-3xl -z-0"></div>
-      
+    <section id="acceso" data-seccion="acceso" className="section relative overflow-hidden bg-dark">
+      <div aria-hidden="true" className="absolute right-0 top-0 h-96 w-96 rounded-full bg-blue-electric/10 blur-3xl" />
+      <div aria-hidden="true" className="absolute bottom-0 left-0 h-96 w-96 rounded-full bg-green-lime/10 blur-3xl" />
+
       <div className="container relative z-10">
-        <div className="max-w-5xl mx-auto">
-          <div className="grid grid-cols-1 lg:grid-cols-2 gap-12 items-center">
-            <motion.div
-              initial={{ opacity: 0, x: -30 }}
-              whileInView={{ opacity: 1, x: 0 }}
-              viewport={{ once: true }}
-              transition={{ duration: 0.8 }}
-            >
-              <h2 className="text-4xl md:text-5xl font-bold mb-6">
-                Descarga <span className="text-blue-electric glow">Sportiva</span> y comienza a jugar
-              </h2>
-              
-              <p className="text-lg md:text-xl text-gray-300 mb-8">
-                Disponible para iOS y Android. Descarga gratis la app y transforma tu experiencia deportiva hoy mismo.
-              </p>
-              
-              <div className="flex flex-col sm:flex-row gap-4">
-                <motion.a 
-                  href="#" 
-                  className="flex items-center justify-center gap-2 bg-white hover:bg-opacity-90 text-dark py-3 px-6 rounded-lg transition-all duration-300"
-                  whileHover={{ scale: 1.05 }}
-                  whileTap={{ scale: 0.95 }}
-                >
-                  <svg xmlns="http://www.w3.org/2000/svg" className="h-6 w-6" fill="currentColor" viewBox="0 0 24 24">
-                    <path d="M17.5675 12.0364C17.5558 9.35877 19.7506 8.04826 19.8422 7.99358C18.6185 6.17129 16.7022 5.94266 16.0411 5.92114C14.4735 5.75317 12.9661 6.86298 12.1686 6.86298C11.3532 6.86298 10.1295 5.94266 8.79732 5.97134C7.09356 6.00001 5.52587 6.98948 4.67395 8.49422C2.91102 11.5463 4.2432 16.0154 5.94695 18.6363C6.79171 19.917 7.78118 21.369 9.10334 21.3116C10.3842 21.2543 10.8454 20.4999 12.3844 20.4999C13.9091 20.4999 14.3416 21.3116 15.6781 21.2831C17.0575 21.2543 17.9094 19.9743 18.7255 18.6793C19.7149 17.1888 20.1189 15.7274 20.1332 15.6701C20.1045 15.6557 17.5819 14.6089 17.5675 12.0364Z"/>
-                    <path d="M15.0864 4.29645C15.7762 3.4372 16.2232 2.26824 16.0842 1.07776C15.0864 1.12097 13.8341 1.7677 13.1155 2.61267C12.4688 3.36262 11.9219 4.57456 12.0753 5.7363C13.1874 5.82074 14.3679 5.14142 15.0864 4.29645Z"/>
-                  </svg>
-                  <span>App Store</span>
-                </motion.a>
-                
-                <motion.a 
-                  href="#" 
-                  className="flex items-center justify-center gap-2 bg-white hover:bg-opacity-90 text-dark py-3 px-6 rounded-lg transition-all duration-300"
-                  whileHover={{ scale: 1.05 }}
-                  whileTap={{ scale: 0.95 }}
-                >
-                  <svg xmlns="http://www.w3.org/2000/svg" className="h-6 w-6" fill="currentColor" viewBox="0 0 24 24">
-                    <path d="M3.19995 20.8001C3.59995 21.5001 4.19995 22.0001 4.89995 22.0001C5.09995 22.0001 5.29995 21.9001 5.49995 21.8001L12 18.2001L18.5 21.8001C18.7 21.9001 18.9 22.0001 19.1 22.0001C19.8 22.0001 20.4 21.5001 20.8 20.8001L13 16.3001L5.19995 11.8001L3.19995 20.8001Z" />
-                    <path d="M21.9 9.79993C21.9 9.09993 21.5 8.59993 20.9 8.29993L5.5 2.09993C5.1 1.89993 4.6 2.09993 4.2 2.49993C3.8 2.99993 3.7 3.59993 3.7 3.99993L5.1 10.4999L21.9 9.79993Z" />
-                    <path d="M5.09998 13.7L3.69998 20.2C3.69998 20.7 3.89998 21.2 4.29998 21.6C4.69998 22 5.09998 22.1 5.59998 22.1L12 13.7H5.09998Z" />
-                    <path d="M12 13.7L18.4 22.1C18.9 22.1 19.3 21.9 19.7 21.6C20.1 21.2 20.3 20.7 20.3 20.2L18.9 13.7H12Z" />
-                  </svg>
-                  <span>Google Play</span>
-                </motion.a>
+        <div className="mx-auto grid max-w-5xl grid-cols-1 items-center gap-12 lg:grid-cols-[1.3fr_1fr]">
+          <Reveal>
+            <span className="eyebrow">Acceso anticipado</span>
+            <h2 className="mb-6 text-4xl md:text-5xl">
+              Sé de los primeros en <span className="text-blue-electric text-glow">jugar con Sportiva</span>
+            </h2>
+            <p className="mb-8 text-lg text-gray-300 md:text-xl">
+              La app está en desarrollo para iOS y Android. Escríbenos qué deporte juegas y en qué
+              ciudad, y te avisamos cuando abramos las pruebas.
+            </p>
+
+            <div className="flex flex-col gap-3 sm:flex-row sm:items-center">
+              <TrackedLink
+                href={ACCESO_MAILTO}
+                evento="acceso_anticipado_click"
+                propiedades={{ ubicacion: 'acceso' }}
+                className="btn-secondary gap-2"
+              >
+                <svg className="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2} aria-hidden="true">
+                  <path strokeLinecap="round" strokeLinejoin="round" d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z" />
+                </svg>
+                Pedir acceso anticipado
+              </TrackedLink>
+              <p className="text-sm text-gray-400">Se abre tu correo con el mensaje listo.</p>
+            </div>
+
+            <div className="mt-8 grid max-w-md grid-cols-2 gap-3">
+              <StoreBadge store="App Store" />
+              <StoreBadge store="Google Play" />
+            </div>
+          </Reveal>
+
+          <Reveal delay={0.1} className="flex justify-center">
+            <div className="relative">
+              <div aria-hidden="true" className="absolute inset-0 scale-125 rounded-full bg-gradient-to-br from-blue-electric/40 to-green-lime/30 blur-3xl" />
+              <div
+                role="img"
+                aria-label="Ícono de la app Sportiva"
+                className="animate-float relative flex h-48 w-48 items-center justify-center rounded-[3rem] bg-gradient-to-br from-blue-electric to-green-lime shadow-[0_30px_80px_-20px_rgba(26,192,255,0.6)] sm:h-56 sm:w-56"
+              >
+                <div className="absolute inset-[3px] rounded-[2.85rem] bg-gradient-to-br from-[#10202a] to-[#0c0c0c]" />
+                <span className="relative font-outfit text-8xl font-extrabold leading-none sm:text-9xl">
+                  <span className="bg-gradient-to-br from-blue-electric to-green-lime bg-clip-text text-transparent">S</span>
+                </span>
               </div>
-              
-              <div className="mt-8 flex items-center gap-3">
-                <div className="flex -space-x-2">
-                  {[1, 2, 3, 4, 5].map((i) => (
-                    <div key={i} className="w-8 h-8 rounded-full bg-blue-electric/50 border border-dark-alt flex items-center justify-center text-xs">
-                      {i}
-                    </div>
-                  ))}
-                </div>
-                <div className="text-gray-400">
-                  <span className="font-bold text-white">+10,000</span> usuarios activos
-                </div>
-              </div>
-            </motion.div>
-            
-            <motion.div
-              initial={{ opacity: 0, x: 30 }}
-              whileInView={{ opacity: 1, x: 0 }}
-              viewport={{ once: true }}
-              transition={{ duration: 0.8 }}
-              className="relative h-[400px] lg:h-[500px]"
-            >
-              <div className="absolute top-1/2 left-1/2 transform -translate-x-1/2 -translate-y-1/2">
-                <div className="relative w-[300px] h-[300px]">
-                  <div className="absolute inset-0 bg-gradient-to-r from-blue-electric/30 to-green-lime/30 rounded-full blur-2xl"></div>
-                  <Image
-                    src="/app-logo-3d.png" 
-                    alt="Sportiva App Logo" 
-                    width={300}
-                    height={300}
-                    className="object-contain"
-                  />
-                </div>
-              </div>
-            </motion.div>
-          </div>
+            </div>
+          </Reveal>
         </div>
       </div>
     </section>

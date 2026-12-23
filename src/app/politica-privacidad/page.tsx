@@ -8,7 +8,7 @@ export const metadata = {
 
 export default function PrivacyPolicy() {
   return (
-    <main className="min-h-screen bg-dark py-16 px-4 md:px-8">
+    <main id="contenido" className="min-h-screen bg-dark py-16 px-4 md:px-8">
       <div className="max-w-4xl mx-auto">
         <Link 
           href="/" 
@@ -168,6 +168,9 @@ export default function PrivacyPolicy() {
               </h2>
               <p>
                 En versiones web o híbridas de la app, podremos usar cookies o tecnologías similares para mejorar la navegación, medir la audiencia y ofrecer contenido personalizado. El usuario podrá aceptar o rechazar su uso.
+              </p>
+              <p className="mt-4">
+                En este sitio web usamos Vercel Web Analytics para contar visitas y clics en los botones principales. No usa cookies ni identifica a las personas. Si lo aceptas en el aviso de privacidad, también usamos Microsoft Clarity para grabar de forma anónima cómo se navega el sitio; sin tu permiso no se carga. Puedes cambiar tu decisión en «Preferencias de privacidad», en el pie de página.
               </p>
             </section>
 
