@@ -1,22 +1,13 @@
 import type { Metadata, Viewport } from 'next'
-import { Inter, Outfit } from 'next/font/google'
+import '@fontsource/inter/latin-400.css'
+import '@fontsource/inter/latin-500.css'
+import '@fontsource/inter/latin-600.css'
+import '@fontsource/outfit/latin-700.css'
+import '@fontsource/outfit/latin-800.css'
 import { Analytics } from '@vercel/analytics/next'
 import ConsentBanner from '@/components/ConsentBanner'
 import MotionProvider from '@/components/MotionProvider'
 import './globals.css'
-
-const inter = Inter({
-  variable: '--font-inter',
-  subsets: ['latin'],
-  display: 'swap',
-})
-
-const outfit = Outfit({
-  variable: '--font-outfit',
-  subsets: ['latin'],
-  weight: ['700', '800'],
-  display: 'swap',
-})
 
 const SITE_URL = process.env.NEXT_PUBLIC_SITE_URL || 'https://sportiva-landing.vercel.app'
 
@@ -45,7 +36,7 @@ export const viewport: Viewport = {
 export default function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {
   return (
     <html lang="es">
-      <body className={`${inter.variable} ${outfit.variable} font-inter antialiased bg-dark text-white`}>
+      <body className="font-inter antialiased bg-dark text-white">
         <a
           href="#contenido"
           className="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-[100] focus:rounded-lg focus:bg-green-lime focus:px-4 focus:py-2 focus:text-dark"
