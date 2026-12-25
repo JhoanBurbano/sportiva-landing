@@ -11,8 +11,8 @@ export default function Hero() {
     >
       {/* Fondo: halos de marca y una cuadrícula tenue de cancha */}
       <div aria-hidden="true" className="absolute inset-0 z-0 overflow-hidden">
-        <div className="absolute -right-24 top-16 h-[28rem] w-[28rem] rounded-full bg-blue-electric/20 blur-3xl animate-drift" />
-        <div className="absolute -left-24 bottom-10 h-[26rem] w-[26rem] rounded-full bg-green-lime/15 blur-3xl animate-drift-slow" />
+        <div className="absolute -right-24 top-16 h-[28rem] w-[28rem] bg-[radial-gradient(closest-side,rgba(26,192,255,0.22),transparent)] animate-drift will-change-transform" />
+        <div className="absolute -left-24 bottom-10 h-[26rem] w-[26rem] bg-[radial-gradient(closest-side,rgba(168,255,95,0.16),transparent)] animate-drift-slow will-change-transform" />
         <div className="absolute inset-0 bg-grid opacity-[0.35]" />
       </div>
 

@@ -11,6 +11,8 @@ export type EventosSportiva = {
   como_funciona_click: { ubicacion: 'hero' }
   /** Conversión: abre el correo para pedir acceso anticipado (registro). */
   acceso_anticipado_click: { ubicacion: 'acceso' }
+  /** Alternativa al mailto: copia el correo de acceso anticipado al portapapeles. */
+  correo_copiado: { ubicacion: 'acceso' }
   /** Contacto general desde el pie de página. */
   contacto_click: { ubicacion: 'footer' }
   /** Paso de «Cómo funciona» elegido por el visitante. */

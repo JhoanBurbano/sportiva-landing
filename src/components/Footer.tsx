@@ -123,7 +123,7 @@ export default function Footer() {
           <p>&copy; {currentYear} Sportiva. Todos los derechos reservados.</p>
           <p className="mt-2">
             Diseño y desarrollo:{' '}
-            <a href="https://www.jsburbano.dev" target="_blank" rel="noopener" className="text-gray-300 hover:text-blue-electric transition-colors duration-300">
+            <a href="https://www.jsburbano.dev" target="_blank" rel="noopener" className="text-gray-300 underline underline-offset-4 hover:text-blue-electric transition-colors duration-300">
               jsburbano.dev
             </a>
           </p>

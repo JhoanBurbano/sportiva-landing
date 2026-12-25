@@ -26,7 +26,7 @@ export default function PrivacyPolicy() {
             Política de Privacidad — Sportiva
           </h1>
           
-          <p className="text-gray-400 mb-8">Última actualización: 1 jul de 2025</p>
+          <p className="text-gray-400 mb-8">Última actualización: 23 dic de 2026</p>
           
           <div className="text-gray-200 space-y-6">
             <p>
