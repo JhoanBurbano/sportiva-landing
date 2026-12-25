@@ -24,7 +24,7 @@ export default function Phone({ children, label, className = '', tilt = 'none' }
     >
       <div
         aria-hidden="true"
-        className={`absolute inset-0 rounded-[44px] bg-gradient-to-br from-blue-electric/30 to-green-lime/25 blur-2xl ${halo}`}
+        className={`absolute -inset-8 bg-[radial-gradient(closest-side,rgba(26,192,255,0.28),rgba(168,255,95,0.14)_65%,transparent)] ${halo}`}
       />
       <div className="relative h-full w-full rounded-[44px] bg-[#1b1b1f] p-[10px] shadow-[0_30px_80px_-20px_rgba(0,0,0,0.9)] ring-1 ring-white/15">
         <div className="relative h-full w-full overflow-hidden rounded-[34px] bg-[#0b0d10]">

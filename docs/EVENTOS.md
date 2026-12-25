@@ -15,9 +15,10 @@
 | 5 | `cta_principal_click` | **CTA principal.** Clic en «Quiero acceso anticipado» / «Acceso anticipado»; baja a la sección `#acceso` | `ubicacion`: `header` · `menu_movil` · `hero` | 3. Intención | `Navbar.tsx`, `Hero.tsx` |
 | 6 | `acceso_anticipado_click` | **Conversión (registro).** Clic en «Pedir acceso anticipado»; abre el correo con asunto y cuerpo listos | `ubicacion`: `acceso` | 4. Conversión | `components/Download.tsx` |
 | 7 | `contacto_click` | Clic en el correo de contacto del pie | `ubicacion`: `footer` | 4. Conversión secundaria | `components/Footer.tsx` |
+| 8 | `correo_copiado` | **Conversión (alternativa).** Clic en «Copiar correo» de la sección de acceso, cuando el portapapeles lo copia bien. Sirve a quien no tiene una app de correo configurada | `ubicacion`: `acceso` | 4. Conversión | `components/CopiarCorreo.tsx` |
 
-**Embudo sugerido:** pageview → `seccion_vista{seccion:"como-funciona"}` → `cta_principal_click` → `acceso_anticipado_click`.
-Tasa de conversión = `acceso_anticipado_click` / pageviews. Comparar `ubicacion` de `cta_principal_click` dice qué botón funciona mejor.
+**Embudo sugerido:** pageview → `seccion_vista{seccion:"acceso"}` → `cta_principal_click` → `acceso_anticipado_click` o `correo_copiado`.
+Tasa de conversión = (`acceso_anticipado_click` + `correo_copiado`) / pageviews. Las definiciones de los KPIs están en [`KPIS.md`](KPIS.md). Comparar `ubicacion` de `cta_principal_click` dice qué botón funciona mejor.
 
 **Por qué no hay evento de descarga:** la app no está publicada. Las insignias de App Store y Google Play dicen «Próximamente» y no son enlaces; cuando haya tiendas, agregar `descarga_click{tienda}`.
 

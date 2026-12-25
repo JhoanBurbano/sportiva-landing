@@ -66,7 +66,7 @@ export default function Solution() {
             ))}
           </ul>
         </div>
-        <p className="mt-10 text-center text-sm text-gray-500">Pantallas de prototipo. Los datos que se ven son de ejemplo.</p>
+        <p className="mt-10 text-center text-sm text-gray-400">Pantallas de prototipo. Los datos que se ven son de ejemplo.</p>
       </div>
     </section>
   )

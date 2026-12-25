@@ -1,5 +1,6 @@
 import Reveal from './Reveal'
 import TrackedLink from './TrackedLink'
+import CopiarCorreo from './CopiarCorreo'
 import { ACCESO_MAILTO } from '@/lib/analytics'
 
 function StoreBadge({ store }: { store: 'App Store' | 'Google Play' }) {
@@ -26,8 +27,8 @@ function StoreBadge({ store }: { store: 'App Store' | 'Google Play' }) {
 export default function Download() {
   return (
     <section id="acceso" data-seccion="acceso" className="section relative overflow-hidden bg-dark">
-      <div aria-hidden="true" className="absolute right-0 top-0 h-96 w-96 rounded-full bg-blue-electric/10 blur-3xl" />
-      <div aria-hidden="true" className="absolute bottom-0 left-0 h-96 w-96 rounded-full bg-green-lime/10 blur-3xl" />
+      <div aria-hidden="true" className="absolute right-0 top-0 h-96 w-96 bg-[radial-gradient(closest-side,rgba(26,192,255,0.14),transparent)]" />
+      <div aria-hidden="true" className="absolute bottom-0 left-0 h-96 w-96 bg-[radial-gradient(closest-side,rgba(168,255,95,0.12),transparent)]" />
 
       <div className="container relative z-10">
         <div className="mx-auto grid max-w-5xl grid-cols-1 items-center gap-12 lg:grid-cols-[1.3fr_1fr]">
@@ -55,6 +56,7 @@ export default function Download() {
               </TrackedLink>
               <p className="text-sm text-gray-400">Se abre tu correo con el mensaje listo.</p>
             </div>
+            <CopiarCorreo />
 
             <div className="mt-8 grid max-w-md grid-cols-2 gap-3">
               <StoreBadge store="App Store" />
@@ -64,7 +66,7 @@ export default function Download() {
 
           <Reveal delay={0.1} className="flex justify-center">
             <div className="relative">
-              <div aria-hidden="true" className="absolute inset-0 scale-125 rounded-full bg-gradient-to-br from-blue-electric/40 to-green-lime/30 blur-3xl" />
+              <div aria-hidden="true" className="absolute inset-0 scale-150 bg-[radial-gradient(closest-side,rgba(26,192,255,0.38),rgba(168,255,95,0.18)_60%,transparent)]" />
               <div
                 role="img"
                 aria-label="Ícono de la app Sportiva"

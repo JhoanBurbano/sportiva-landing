@@ -9,7 +9,7 @@ import ConsentBanner from '@/components/ConsentBanner'
 import MotionProvider from '@/components/MotionProvider'
 import './globals.css'
 
-const SITE_URL = process.env.NEXT_PUBLIC_SITE_URL || 'https://sportiva-landing.vercel.app'
+import { SITE_URL } from '@/lib/site'
 
 export const metadata: Metadata = {
   metadataBase: new URL(SITE_URL),

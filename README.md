@@ -20,16 +20,22 @@ npm run dev
 Antes de subir cambios:
 
 ```bash
-npm run lint && npx tsc --noEmit && npm run build
+npm run lint && npm run typecheck && npm test && npm run build
 ```
+
+Las pruebas (Vitest, carpeta `tests/`) cubren los eventos, el mailto de acceso anticipado, el sitemap y el robots.
 
 ## Configuración
 
 Copia `.env.example` a `.env.local`. Todas las variables son opcionales; ver `docs/EVENTOS.md`.
 
-## Medición
+## Producto y medición
 
-Eventos, embudo y la configuración de Clarity: [`docs/EVENTOS.md`](docs/EVENTOS.md).
+- [`docs/AUDITORIA-PRODUCTO.md`](docs/AUDITORIA-PRODUCTO.md): propuesta de valor, recorrido, fricciones y su estado.
+- [`docs/KPIS.md`](docs/KPIS.md): North Star, KPIs y guardarraíles.
+- [`docs/EVENTOS.md`](docs/EVENTOS.md): catálogo de eventos, embudo y configuración de Clarity.
+- [`docs/USABILIDAD.md`](docs/USABILIDAD.md): heurísticas, accesibilidad y guion de prueba con usuarios.
+- [`docs/RFM.md`](docs/RFM.md): checklist de listo para mercado, con evidencia.
 
 ## Despliegue
 
